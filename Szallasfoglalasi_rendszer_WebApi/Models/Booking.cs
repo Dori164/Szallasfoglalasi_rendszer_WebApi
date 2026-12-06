@@ -11,5 +11,8 @@
         public string Status { get; set; }
         public int TotalPrice { get; set; }
         public DateTime CreatedAt { get; set; }
+        public Room Room { get; set; }
+        public Guest Guest { get; set; }
+        public Review Review { get; set; }
     }
 }

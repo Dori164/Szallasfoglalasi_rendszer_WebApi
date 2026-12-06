@@ -7,5 +7,6 @@
         public string Email { get; set; }
         public int Phone { get; set; }
         public DateTime RegisteredAt { get; set; }
+        public List<Booking> Bookings { get; set; }
     }
 }
