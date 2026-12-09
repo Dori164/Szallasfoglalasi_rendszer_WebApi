@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Szallasfoglalasi_rendszer_WebApi.Models;
 using Szallasfoglalasi_rendszer_WebApi.Data;
+using Szallasfoglalasi_rendszer_WebApi.DTOs;
 
 [Route("api/[controller]")]
 [ApiController]
@@ -15,16 +16,37 @@ public class RoomsController : ControllerBase
 
     // GET: api/Room
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Room>>> GetRoom()
+    public async Task<ActionResult<IEnumerable<RoomDto>>> GetRoom()
     {
-        return await _context.Rooms.ToListAsync();
+        return await _context.Rooms
+            .Select(room => new RoomDto
+            {
+                Id = room.Id,
+                Number = room.Number,
+                Floor = room.Floor,
+                RoomTypeId = room.RoomTypeId,
+                RoomTypeName = room.RoomType.Name,
+                IsActive = room.IsActive
+            })
+            .ToListAsync();
     }
 
     // GET: api/Room/5
     [HttpGet("{id}")]
-    public async Task<ActionResult<Room>> GetRoom(int id)
+    public async Task<ActionResult<RoomDto>> GetRoom(int id)
     {
-        var room = await _context.Rooms.FindAsync(id);
+        var room = await _context.Rooms
+            .Where(item => item.Id == id)
+            .Select(item => new RoomDto
+            {
+                Id = item.Id,
+                Number = item.Number,
+                Floor = item.Floor,
+                RoomTypeId = item.RoomTypeId,
+                RoomTypeName = item.RoomType.Name,
+                IsActive = item.IsActive
+            })
+            .FirstOrDefaultAsync();
 
         if (room == null)
         {
@@ -37,14 +59,23 @@ public class RoomsController : ControllerBase
     // PUT: api/Room/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
-    public async Task<IActionResult> PutRoom(int? id, Room room)
+    public async Task<IActionResult> PutRoom(int id, UpdateRoomDto dto)
     {
-        if (id != room.Id)
+        var room = await _context.Rooms.FindAsync(id);
+        if (room == null)
         {
-            return BadRequest();
+            return NotFound();
         }
 
-        _context.Entry(room).State = EntityState.Modified;
+        if (!await _context.RoomTypes.AnyAsync(roomType => roomType.Id == dto.RoomTypeId))
+        {
+            return BadRequest("A megadott szobatípus nem létezik.");
+        }
+
+        room.Number = dto.Number;
+        room.Floor = dto.Floor;
+        room.RoomTypeId = dto.RoomTypeId;
+        room.IsActive = dto.IsActive;
 
         try
         {
@@ -52,14 +83,7 @@ public class RoomsController : ControllerBase
         }
         catch (DbUpdateConcurrencyException)
         {
-            if (!RoomExists(id))
-            {
-                return NotFound();
-            }
-            else
-            {
-                throw;
-            }
+            return NotFound();
         }
 
         return NoContent();
@@ -68,17 +92,39 @@ public class RoomsController : ControllerBase
     // POST: api/Room
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<Room>> PostRoom(Room room)
+    public async Task<ActionResult<RoomDto>> PostRoom(CreateRoomDto dto)
     {
+        if (!await _context.RoomTypes.AnyAsync(roomType => roomType.Id == dto.RoomTypeId))
+        {
+            return BadRequest("A megadott szobatípus nem létezik.");
+        }
+
+        var room = new Room
+        {
+            Number = dto.Number,
+            Floor = dto.Floor,
+            RoomTypeId = dto.RoomTypeId,
+            IsActive = dto.IsActive
+        };
+
         _context.Rooms.Add(room);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetRoom", new { id = room.Id }, room);
+        var result = new RoomDto
+        {
+            Id = room.Id,
+            Number = room.Number,
+            Floor = room.Floor,
+            RoomTypeId = room.RoomTypeId,
+            IsActive = room.IsActive
+        };
+
+        return CreatedAtAction(nameof(GetRoom), new { id = room.Id }, result);
     }
 
     // DELETE: api/Room/5
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteRoom(int? id)
+    public async Task<IActionResult> DeleteRoom(int id)
     {
         var room = await _context.Rooms.FindAsync(id);
         if (room == null)
@@ -92,8 +138,4 @@ public class RoomsController : ControllerBase
         return NoContent();
     }
 
-    private bool RoomExists(int? id)
-    {
-        return _context.Rooms.Any(e => e.Id == id);
-    }
 }
