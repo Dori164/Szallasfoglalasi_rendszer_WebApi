@@ -54,7 +54,138 @@ namespace Szallasfoglalasi_rendszer_WebApi.Migrations
 
                     b.HasIndex("RoomId");
 
-                    b.ToTable("Bookings");
+                    b.ToTable("Bookings", t =>
+                        {
+                            t.HasCheckConstraint("CK_Booking_CheckOut", "[CheckOut] > [CheckIn]");
+
+                            t.HasCheckConstraint("CK_Booking_NumberOfGuests", "[NumberOfGuests] >= 1");
+
+                            t.HasCheckConstraint("CK_Booking_Status", "[Status] IN ('Függő', 'Megerősített', 'Bejelentkezett', 'Kijelentkezett', 'Lemondott')");
+
+                            t.HasCheckConstraint("CK_Booking_TotalPrice", "[TotalPrice] >= 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CheckIn = new DateTime(2026, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 1, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 1, 10, 12, 0, 0, 0, DateTimeKind.Utc),
+                            GuestId = 1,
+                            NumberOfGuests = 1,
+                            RoomId = 1,
+                            Status = "Kijelentkezett",
+                            TotalPrice = 54000
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CheckIn = new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 1, 20, 12, 0, 0, 0, DateTimeKind.Utc),
+                            GuestId = 2,
+                            NumberOfGuests = 2,
+                            RoomId = 3,
+                            Status = "Kijelentkezett",
+                            TotalPrice = 78000
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CheckIn = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 3, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 2, 12, 12, 0, 0, 0, DateTimeKind.Utc),
+                            GuestId = 3,
+                            NumberOfGuests = 4,
+                            RoomId = 6,
+                            Status = "Kijelentkezett",
+                            TotalPrice = 126000
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CheckIn = new DateTime(2026, 4, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 4, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 3, 1, 12, 0, 0, 0, DateTimeKind.Utc),
+                            GuestId = 4,
+                            NumberOfGuests = 1,
+                            RoomId = 2,
+                            Status = "Bejelentkezett",
+                            TotalPrice = 54000
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CheckIn = new DateTime(2026, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 4, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 3, 15, 12, 0, 0, 0, DateTimeKind.Utc),
+                            GuestId = 5,
+                            NumberOfGuests = 2,
+                            RoomId = 4,
+                            Status = "Megerősített",
+                            TotalPrice = 52000
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CheckIn = new DateTime(2026, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 5, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 3, 20, 12, 0, 0, 0, DateTimeKind.Utc),
+                            GuestId = 1,
+                            NumberOfGuests = 3,
+                            RoomId = 7,
+                            Status = "Függő",
+                            TotalPrice = 126000
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CheckIn = new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 5, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 3, 22, 12, 0, 0, 0, DateTimeKind.Utc),
+                            GuestId = 2,
+                            NumberOfGuests = 5,
+                            RoomId = 8,
+                            Status = "Függő",
+                            TotalPrice = 168000
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CheckIn = new DateTime(2026, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 6, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 4, 1, 12, 0, 0, 0, DateTimeKind.Utc),
+                            GuestId = 3,
+                            NumberOfGuests = 1,
+                            RoomId = 1,
+                            Status = "Megerősített",
+                            TotalPrice = 36000
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CheckIn = new DateTime(2026, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 6, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 4, 5, 12, 0, 0, 0, DateTimeKind.Utc),
+                            GuestId = 4,
+                            NumberOfGuests = 2,
+                            RoomId = 3,
+                            Status = "Lemondott",
+                            TotalPrice = 78000
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CheckIn = new DateTime(2026, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 7, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 4, 10, 12, 0, 0, 0, DateTimeKind.Utc),
+                            GuestId = 5,
+                            NumberOfGuests = 4,
+                            RoomId = 6,
+                            Status = "Függő",
+                            TotalPrice = 210000
+                        });
                 });
 
             modelBuilder.Entity("Szallasfoglalasi_rendszer_WebApi.Models.Guest", b =>
@@ -69,17 +200,64 @@ namespace Szallasfoglalasi_rendszer_WebApi.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("Phone")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Phone")
+                        .HasMaxLength(30)
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("RegisteredAt")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Email")
+                        .IsUnique();
+
                     b.ToTable("Guests");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Email = "anna.nagy@example.com",
+                            Name = "Nagy Anna",
+                            Phone = "+36 30 123 4501",
+                            RegisteredAt = new DateTime(2026, 1, 10, 12, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Email = "peter.kovacs@example.com",
+                            Name = "Kovács Péter",
+                            Phone = "+36 30 123 4502",
+                            RegisteredAt = new DateTime(2026, 1, 15, 12, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Email = "luca.szabo@example.com",
+                            Name = "Szabó Luca",
+                            Phone = "+36 30 123 4503",
+                            RegisteredAt = new DateTime(2026, 2, 1, 12, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Email = "bence.toth@example.com",
+                            Name = "Tóth Bence",
+                            Phone = "+36 30 123 4504",
+                            RegisteredAt = new DateTime(2026, 2, 10, 12, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Email = "dora.horvath@example.com",
+                            Name = "Horváth Dóra",
+                            Phone = "+36 30 123 4505",
+                            RegisteredAt = new DateTime(2026, 3, 1, 12, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("Szallasfoglalasi_rendszer_WebApi.Models.Review", b =>
@@ -92,7 +270,6 @@ namespace Szallasfoglalasi_rendszer_WebApi.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Comment")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("CreatedAt")
@@ -106,7 +283,36 @@ namespace Szallasfoglalasi_rendszer_WebApi.Migrations
                     b.HasIndex("BookingId")
                         .IsUnique();
 
-                    b.ToTable("Reviews");
+                    b.ToTable("Reviews", t =>
+                        {
+                            t.HasCheckConstraint("CK_Review_Rating", "[Rating] >= 1 AND [Rating] <= 5");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BookingId = 1,
+                            Comment = "Nagyon tiszta és nyugodt szoba.",
+                            CreatedAt = new DateTime(2026, 1, 19, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Rating = 5
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BookingId = 2,
+                            Comment = "Kellemes tartózkodás.",
+                            CreatedAt = new DateTime(2026, 2, 9, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Rating = 4
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BookingId = 3,
+                            Comment = "Családnak kiváló volt.",
+                            CreatedAt = new DateTime(2026, 3, 14, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Rating = 5
+                        });
                 });
 
             modelBuilder.Entity("Szallasfoglalasi_rendszer_WebApi.Models.Room", b =>
@@ -129,9 +335,78 @@ namespace Szallasfoglalasi_rendszer_WebApi.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Number")
+                        .IsUnique();
+
                     b.HasIndex("RoomTypeId");
 
                     b.ToTable("Rooms");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Floor = 1,
+                            IsActive = true,
+                            Number = 101,
+                            RoomTypeId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Floor = 1,
+                            IsActive = true,
+                            Number = 102,
+                            RoomTypeId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Floor = 2,
+                            IsActive = true,
+                            Number = 201,
+                            RoomTypeId = 2
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Floor = 2,
+                            IsActive = true,
+                            Number = 202,
+                            RoomTypeId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Floor = 2,
+                            IsActive = false,
+                            Number = 203,
+                            RoomTypeId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Floor = 3,
+                            IsActive = true,
+                            Number = 301,
+                            RoomTypeId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Floor = 3,
+                            IsActive = true,
+                            Number = 302,
+                            RoomTypeId = 3
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Floor = 3,
+                            IsActive = true,
+                            Number = 303,
+                            RoomTypeId = 3
+                        });
                 });
 
             modelBuilder.Entity("Szallasfoglalasi_rendszer_WebApi.Models.RoomType", b =>
@@ -144,11 +419,11 @@ namespace Szallasfoglalasi_rendszer_WebApi.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("PricePerNight")
@@ -156,7 +431,41 @@ namespace Szallasfoglalasi_rendszer_WebApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("RoomTypes");
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("RoomTypes", t =>
+                        {
+                            t.HasCheckConstraint("CK_RoomType_Capacity", "[Capacity] >= 1 AND [Capacity] <= 10");
+
+                            t.HasCheckConstraint("CK_RoomType_PricePerNight", "[PricePerNight] > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Capacity = 1,
+                            Description = "Csendes egyszemélyes szoba.",
+                            Name = "Egyágyas",
+                            PricePerNight = 18000
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Capacity = 2,
+                            Description = "Kétágyas standard szoba.",
+                            Name = "Kétágyas",
+                            PricePerNight = 26000
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Capacity = 5,
+                            Description = "Nagyobb családok számára.",
+                            Name = "Családi apartman",
+                            PricePerNight = 42000
+                        });
                 });
 
             modelBuilder.Entity("Szallasfoglalasi_rendszer_WebApi.Models.Booking", b =>
@@ -164,13 +473,13 @@ namespace Szallasfoglalasi_rendszer_WebApi.Migrations
                     b.HasOne("Szallasfoglalasi_rendszer_WebApi.Models.Guest", "Guest")
                         .WithMany("Bookings")
                         .HasForeignKey("GuestId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Szallasfoglalasi_rendszer_WebApi.Models.Room", "Room")
                         .WithMany("Bookings")
                         .HasForeignKey("RoomId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Guest");
@@ -183,7 +492,7 @@ namespace Szallasfoglalasi_rendszer_WebApi.Migrations
                     b.HasOne("Szallasfoglalasi_rendszer_WebApi.Models.Booking", "Booking")
                         .WithOne("Review")
                         .HasForeignKey("Szallasfoglalasi_rendszer_WebApi.Models.Review", "BookingId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Booking");
@@ -194,7 +503,7 @@ namespace Szallasfoglalasi_rendszer_WebApi.Migrations
                     b.HasOne("Szallasfoglalasi_rendszer_WebApi.Models.RoomType", "RoomType")
                         .WithMany("Rooms")
                         .HasForeignKey("RoomTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("RoomType");
@@ -202,8 +511,7 @@ namespace Szallasfoglalasi_rendszer_WebApi.Migrations
 
             modelBuilder.Entity("Szallasfoglalasi_rendszer_WebApi.Models.Booking", b =>
                 {
-                    b.Navigation("Review")
-                        .IsRequired();
+                    b.Navigation("Review");
                 });
 
             modelBuilder.Entity("Szallasfoglalasi_rendszer_WebApi.Models.Guest", b =>
