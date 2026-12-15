@@ -65,6 +65,9 @@ public class RoomTypesController : ControllerBase
             return NotFound();
         }
 
+        if (await _context.RoomTypes.AnyAsync(r => r.Id != id && r.Name == dto.Name))
+            return Conflict("Ezzel a névvel már létezik szobatípus.");
+
         roomtype.Name = dto.Name;
         roomtype.Capacity = dto.Capacity;
         roomtype.PricePerNight = dto.PricePerNight;
@@ -87,6 +90,8 @@ public class RoomTypesController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<RoomTypeDto>> PostRoomType(CreateRoomTypeDto dto)
     {
+        if (await _context.RoomTypes.AnyAsync(r => r.Name == dto.Name))
+            return Conflict("Ezzel a névvel már létezik szobatípus.");
         var roomtype = new RoomType
         {
             Name = dto.Name,

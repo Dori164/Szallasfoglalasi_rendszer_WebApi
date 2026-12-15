@@ -14,6 +14,43 @@ public class RoomsController : ControllerBase
         _context = context;
     }
 
+    [HttpGet("search")]
+    public async Task<ActionResult<IReadOnlyList<RoomSearchDto>>> Search(
+        DateTime? checkIn,
+        DateTime? checkOut,
+        int? numberOfGuests,
+        int? roomTypeId)
+    {
+        if (!checkIn.HasValue || !checkOut.HasValue || checkOut <= checkIn)
+            return BadRequest("Érvényes érkezési és későbbi távozási dátumot kell megadni.");
+        if (!numberOfGuests.HasValue || numberOfGuests.Value < 1)
+            return BadRequest("A vendégek száma legalább 1.");
+
+        var query = _context.Rooms
+            .Where(r => r.IsActive &&
+                        r.RoomType.Capacity >= numberOfGuests.Value &&
+                        (!roomTypeId.HasValue || r.RoomTypeId == roomTypeId.Value) &&
+                        !r.Bookings.Any(b => b.Status != "Lemondott" &&
+                                             b.CheckIn < checkOut.Value &&
+                                             checkIn.Value < b.CheckOut));
+
+        var result = await query
+            .OrderBy(r => r.Floor)
+            .ThenBy(r => r.Number)
+            .Select(r => new RoomSearchDto
+            {
+                Id = r.Id,
+                Number = r.Number,
+                Floor = r.Floor,
+                RoomTypeName = r.RoomType.Name!,
+                Capacity = r.RoomType.Capacity,
+                PricePerNight = r.RoomType.PricePerNight
+            })
+            .ToListAsync();
+
+        return result;
+    }
+
     // GET: api/Room
     [HttpGet]
     public async Task<ActionResult<IEnumerable<RoomDto>>> GetRoom()
@@ -71,6 +108,8 @@ public class RoomsController : ControllerBase
         {
             return BadRequest("A megadott szobatípus nem létezik.");
         }
+        if (await _context.Rooms.AnyAsync(r => r.Id != id && r.Number == dto.Number))
+            return Conflict("Ezzel a szobaszámmal már létezik szoba.");
 
         room.Number = dto.Number;
         room.Floor = dto.Floor;
@@ -98,6 +137,8 @@ public class RoomsController : ControllerBase
         {
             return BadRequest("A megadott szobatípus nem létezik.");
         }
+        if (await _context.Rooms.AnyAsync(r => r.Number == dto.Number))
+            return Conflict("Ezzel a szobaszámmal már létezik szoba.");
 
         var room = new Room
         {
