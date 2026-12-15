@@ -18,6 +18,6 @@ namespace Szallasfoglalasi_rendszer_WebApi.Models
         [Range(1, int.MaxValue, ErrorMessage = "Room type price per night must be positive.")]
         public int PricePerNight { get; set; }
         public string? Description { get; set; }
-        public List<Room> Rooms { get; set; }
+        public List<Room> Rooms { get; set; } = [];
     }
 }

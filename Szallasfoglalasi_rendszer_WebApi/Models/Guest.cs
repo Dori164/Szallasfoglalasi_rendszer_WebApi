@@ -10,9 +10,11 @@ namespace Szallasfoglalasi_rendszer_WebApi.Models
         public string? Name { get; set; }
         [Required(ErrorMessage = "Guest email is required.")]
         public string? Email { get; set; }
-        public int Phone { get; set; }
+        [Phone]
+        [MaxLength(30)]
+        public string? Phone { get; set; }
         [Required(ErrorMessage = "Guest's registered date is required.")]
         public DateTime RegisteredAt { get; set; }
-        public List<Booking> Bookings { get; set; }
+        public List<Booking> Bookings { get; set; } = [];
     }
 }

@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Szallasfoglalasi_rendszer_WebApi.Models
 {
@@ -7,10 +6,8 @@ namespace Szallasfoglalasi_rendszer_WebApi.Models
     {
         public int Id { get; set; }
         [Required(ErrorMessage = "Guest ID is required.")]
-        [ForeignKey("GuestId")]
         public int GuestId { get; set; }
         [Required(ErrorMessage = "Room ID is required.")]
-        [ForeignKey("RoomId")]
         public int RoomId { get; set; }
         [Required(ErrorMessage = "Check-in date is required.")]
         public DateTime CheckIn { get; set; }
@@ -27,8 +24,8 @@ namespace Szallasfoglalasi_rendszer_WebApi.Models
         public int TotalPrice { get; set; }
         [Required(ErrorMessage = "Booking creation date is required.")]
         public DateTime CreatedAt { get; set; }
-        public Room Room { get; set; }
-        public Guest Guest { get; set; }
-        public Review Review { get; set; }
+        public Room Room { get; set; } = null!;
+        public Guest Guest { get; set; } = null!;
+        public Review? Review { get; set; }
     }
 }
